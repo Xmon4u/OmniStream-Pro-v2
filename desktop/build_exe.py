@@ -32,7 +32,12 @@ def build():
 
     ext_dir = os.path.join(os.path.dirname(DESKTOP_DIR), "extension")
     if os.path.exists(ext_dir):
-        add_data_args.extend(["--add-data", f"{ext_dir};extension"])
+        # Pairing credentials belong to the local installation only.
+        for root, _, files in os.walk(ext_dir):
+            target = os.path.join("extension", os.path.relpath(root, ext_dir))
+            for filename in files:
+                if filename.lower() != "bridge_token.json":
+                    add_data_args.extend(["--add-data", f"{os.path.join(root, filename)};{target}"])
 
     bin_dir = os.path.join(DESKTOP_DIR, "bin")
     if os.path.exists(bin_dir):

@@ -26,7 +26,8 @@ import queue
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 
 from bridge_server import BridgeServer, BRIDGE_PORT
-from extension_manager import get_or_create_bridge_token, write_extension_bridge_token
+from extension_manager import get_or_create_bridge_token
+from unittest.mock import patch
 
 class MockDesktopApp:
     def __init__(self):
@@ -51,11 +52,11 @@ def run_test():
     print("=================================================================\n")
 
     app = MockDesktopApp()
-    token = write_extension_bridge_token()
-    print(f"[*] Authenticated Bridge Token: {token[:8]}...{token[-4:]}")
+    token = get_or_create_bridge_token()
 
     server = BridgeServer(app)
-    started = server.start()
+    with patch("bridge_server.write_extension_bridge_token", return_value=token):
+        started = server.start()
     if not started:
         print("[FAIL] Could not start BridgeServer on port", BRIDGE_PORT)
         sys.exit(1)
@@ -184,6 +185,8 @@ def run_test():
         # Test 8: Unauthorized rejection with bad token
         st8, hd8, js8 = req("/add", method="POST", body=stream_payload, auth_token="invalid_random_token")
         assert_test("/add with invalid token rejected with 401 Unauthorized", st8 == 401)
+        status, _, _ = req("/add", method="POST", body=stream_payload, auth_token=None)
+        assert_test("Missing token rejected", status == 401)
 
         print(f"\n=================================================================")
         print(f"SUCCESS: All {tests_passed}/{total_tests} integration tests passed!")

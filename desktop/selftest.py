@@ -274,7 +274,7 @@ def test_gui_declutter():
     ok("GUI: Start Download",                   "Start Download"          in gui)
     ok("GUI: Download All queue",               "Download All"            in gui)
     ok("GUI: progress animation tick",          "_tick_progress_animation" in gui)
-    ok("GUI: footer version v2.6.0",            "v2.6.0" in gui or "v2.5.0" in gui or "v2.4.0" in gui or "v2.3.0" in gui or "v2.2.0" in gui or "v2.1.0" in gui)
+    ok("GUI: footer version v2.6.1", "OmniStream Pro v2.6.1  •  Developed by XMON4U" in gui)
     ok("GUI: concurrent: no global flag",       "self.is_downloading = False" not in gui)
     ok("GUI: concurrent: _active_downloads",    "_active_downloads"       in gui)
     ok("GUI: concurrent: per-item cancel",      "_cancel_item"            in gui)

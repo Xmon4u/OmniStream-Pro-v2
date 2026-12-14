@@ -29,9 +29,9 @@ except ImportError:
     def note_extension_heartbeat():
         pass
     def get_or_create_bridge_token():
-        return "omnistream_local_dev_token"
+        return ""
     def write_extension_bridge_token():
-        return "omnistream_local_dev_token"
+        return ""
 
 BRIDGE_PORT = 28795
 
@@ -148,55 +148,8 @@ class BridgeHandler(BaseHTTPRequestHandler):
             if auth.lower().startswith("bearer "):
                 token = auth[7:].strip()
         expected = get_or_create_bridge_token()
-        valid_tokens = [expected] if expected else []
-        for extra in (
-            "3272011e08e15fd64c92355eabb916bfe841360af223afdb",
-            "omnistream_token_7f93a1c84b2e6d5018f4a7c2e9b31d8f",
-            "OmniStreamProSecretTokenSecureBridge28795Auth012",
-            "omnistream_local_dev_token",
-        ):
-            if extra not in valid_tokens:
-                valid_tokens.append(extra)
-
-        # Also load token from bridge_token.json if available
-        try:
-            base_d = os.path.dirname(os.path.abspath(__file__))
-            cand_paths = [
-                os.path.join(base_d, "bridge_token.json"),
-                os.path.join(os.path.dirname(base_d), "extension", "bridge_token.json"),
-                os.path.join(os.path.dirname(base_d), "Release", "Chrome Extension", "bridge_token.json"),
-            ]
-            for cp in cand_paths:
-                if os.path.isfile(cp):
-                    with open(cp, "r", encoding="utf-8") as f:
-                        j = json.load(f)
-                        jt = j.get("token", "").strip()
-                        if jt and jt not in valid_tokens:
-                            valid_tokens.append(jt)
-        except Exception:
-            pass
-
-        # 1. Check explicit token against any valid/known token
-        if token:
-            for vt in valid_tokens:
-                if hmac.compare_digest(token, vt):
-                    return True
-
-        # 2. Origin verification: Browser extensions have an immutable Origin set by browser.
-        origin = self.headers.get("Origin", "").strip()
-        if origin and any(origin.lower().startswith(prefix) for prefix in ALLOWED_ORIGIN_PREFIXES):
-            return True
-
-        # 3. Explicitly reject any request coming from an untrusted internet web page
-        if origin and (origin.lower().startswith("http://") or origin.lower().startswith("https://")):
-            return False
-
-        # 4. Extension client header identification from loopback service worker
-        client_hdr = self.headers.get("X-OmniStream-Client", "").strip().lower()
-        if client_hdr in ("chrome-extension", "extension", "omnistream"):
-            return True
-
-        return False
+        # Origin and client headers cannot substitute for the paired credential.
+        return bool(expected and token and token.isascii() and hmac.compare_digest(token, expected))
 
     def do_OPTIONS(self):
         if not self._check_host():

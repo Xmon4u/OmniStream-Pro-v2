@@ -1,5 +1,5 @@
 """
-OmniStream Pro v2.6.0
+OmniStream Pro v2.6.1
 Universal Multi-Audio HLS/M3U8 Stream Downloader & Multiplexer
 Features: IDM-Style Batch Queue, "Download All", Extension Bridge, and Multi-Audio MKV Muxing.
 Author: XMON4U (https://github.com/Xmon4u)
@@ -459,11 +459,11 @@ class ExtensionSetupDialog(ctk.CTkToplevel):
 
 
 class OmniStreamApp(ctk.CTk):
-    """OmniStream Pro v2.6.0 Main Application Window."""
+    """OmniStream Pro v2.6.1 Main Application Window."""
 
     def __init__(self):
         super().__init__()
-        self.title("OmniStream Pro v2.6.0 — IDM-Grade Stream Downloader")
+        self.title("OmniStream Pro v2.6.1 — IDM-Grade Stream Downloader")
 
         # Responsive sizing: generous height so Download Queue is large, clear, and spacious
         self.update_idletasks()
@@ -848,7 +848,7 @@ class OmniStreamApp(ctk.CTk):
         self.header_title.pack(side="left")
 
         self.header_version = ctk.CTkLabel(
-            title_box, text=" v2.6.0 ",
+            title_box, text=" v2.6.1 ",
             font=ctk.CTkFont(family=FONT_MAIN, size=10),
             fg_color=BG_CARD2, text_color=TEXT_MUTED,
             corner_radius=4, padx=5, pady=1
@@ -1940,7 +1940,7 @@ class OmniStreamApp(ctk.CTk):
 
         ctk.CTkButton(
             footer,
-            text="OmniStream Pro v2.6.0  •  Developed by XMON4U  •  GitHub Repository",
+            text="OmniStream Pro v2.6.1  •  Developed by XMON4U  •  GitHub Repository",
             font=ctk.CTkFont(family=FONT_MAIN, size=10),
             text_color=TEXT_MUTED, fg_color="transparent",
             hover_color=BG_CARD, cursor="hand2",
