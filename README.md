@@ -1,5 +1,9 @@
 # OmniStream Pro v2.6.0 Universal Stream Downloader & Extension Suite
 
+OmniStream Pro is a Windows video downloader for authorized HLS (M3U8), DASH (MPD) and direct media files. Queue links from your browser and combine multiple audio tracks in MKV with FFmpeg.
+
+In the Python desktop client, direct downloads use a temporary file in the destination folder. Cancelling a transfer or receiving fewer bytes than the server advertised leaves the previous file intact.
+
 <div align="center">
 
 ![OmniStream Pro Banner](desktop/app_icon.png)

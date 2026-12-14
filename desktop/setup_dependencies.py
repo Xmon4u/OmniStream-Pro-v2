@@ -17,11 +17,9 @@ from typing import Tuple, Optional, Callable
 N_M3U8_URL = "https://github.com/nilaoda/N_m3u8DL-RE/releases/download/v0.6.0-beta/N_m3u8DL-RE_v0.6.0-beta_win-x64_20260629.zip"
 FFMPEG_URL = "https://github.com/BtbN/FFmpeg-Builds/releases/download/latest/ffmpeg-master-latest-win64-gpl.zip"
 
-# SSL context that works on fresh Windows installations without updated certificate stores
+# Verify the server before downloading executable dependencies.
 def _make_ssl_ctx():
     ctx = ssl.create_default_context()
-    ctx.check_hostname = False
-    ctx.verify_mode = ssl.CERT_NONE
     return ctx
 
 def _get_n_m3u8_url() -> str:

@@ -13,6 +13,8 @@ import shutil
 import subprocess
 import urllib.request
 import urllib.parse
+import tempfile
+from contextlib import contextmanager
 from typing import Dict, Any, Optional, Callable
 
 from setup_dependencies import ensure_dependencies
@@ -242,6 +244,20 @@ def _build_progress_message(
         parts.append(size)
 
     return "  ·  ".join(parts)
+
+
+@contextmanager
+def _staged_file(destination):
+    """Preserve the previous file until the download completes."""
+    folder = os.path.dirname(os.path.abspath(destination))
+    stream = tempfile.NamedTemporaryFile(dir=folder, suffix=".part", delete=False)
+    try:
+        with stream:
+            yield stream
+        os.replace(stream.name, destination)
+    finally:
+        if os.path.exists(stream.name):
+            os.unlink(stream.name)
 
 
 class OmniStreamEngine:
@@ -637,7 +653,7 @@ class OmniStreamEngine:
         start_time = time.time()
         last_progress_time = 0.0
 
-        with urllib.request.urlopen(req, timeout=30) as resp, open(output_path, "wb") as f:
+        with _staged_file(output_path) as f, urllib.request.urlopen(req, timeout=30) as resp:
             total_size = int(resp.getheader("Content-Length") or 0)
             while not self._is_aborted:
                 chunk = resp.read(chunk_size)
@@ -669,10 +685,10 @@ class OmniStreamEngine:
                     progress_callback(pct, msg)
                     last_progress_time = now
 
-        if self._is_aborted:
-            if os.path.exists(output_path):
-                os.remove(output_path)
-            raise RuntimeError("Download aborted by user.")
+            if self._is_aborted:
+                raise RuntimeError("Download aborted by user.")
+            if not downloaded or (total_size and downloaded != total_size):
+                raise IOError(f"Incomplete download ({downloaded} bytes received)")
 
         return output_path
 
