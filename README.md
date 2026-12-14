@@ -1,4 +1,6 @@
-# OmniStream Pro v2.6.0 Universal Stream Downloader & Extension Suite
+# OmniStream Pro for Windows
+
+[Download the latest Windows ZIP](https://github.com/Xmon4u/OmniStream-Pro-v2/releases/latest). Extract the full folder and run `OmniStreamPro.exe`. Keep `bin` and `_internal` beside it. The 2.6.1 package contains the Python desktop client. The [native C++ build](https://github.com/Xmon4u/OmniStream-Pro-v2/releases/tag/v2.6.0) is available separately.
 
 OmniStream Pro is a Windows video downloader for authorized HLS (M3U8), DASH (MPD) and direct media files. Queue links from your browser and combine multiple audio tracks in MKV with FFmpeg.
 
@@ -12,7 +14,7 @@ In the Python desktop client, direct downloads use a temporary file in the desti
 
 **High-performance stream download suite with concurrent multi-file downloads, browser extension integration, and real-time progress tracking.**
 
-[![Release](https://img.shields.io/badge/Release-v2.6.0-6366f1?style=for-the-badge&logo=github)](https://github.com/Xmon4u/OmniStream-Pro-v2/releases)
+[![Release](https://img.shields.io/github/v/release/Xmon4u/OmniStream-Pro-v2?style=for-the-badge&logo=github)](https://github.com/Xmon4u/OmniStream-Pro-v2/releases/latest)
 [![Platform](https://img.shields.io/badge/Platform-Windows%2010%20%7C%2011-06b6d4?style=for-the-badge&logo=windows)](https://github.com/Xmon4u/OmniStream-Pro-v2)
 [![Extension](https://img.shields.io/badge/Chrome%20Extension-Manifest%20V3%20v2.6.0-10b981?style=for-the-badge&logo=googlechrome)](extension)
 [![License](https://img.shields.io/badge/License-MIT-f59e0b?style=for-the-badge)](LICENSE)
@@ -23,7 +25,7 @@ In the Python desktop client, direct downloads use a temporary file in the desti
 
 ## Overview
 
-**OmniStream Pro v2.6.0** is an all-in-one media downloading suite combining a Windows desktop application and a Chrome/Edge browser extension.
+**OmniStream Pro** is an all-in-one media downloading suite combining a Windows desktop application and a Chrome/Edge browser extension.
 
 Capture adaptive HLS/M3U8 and DASH video streams, automatically preserve all available multi-language audio tracks, and multiplex them into a single `.mkv` container with no quality loss. Download multiple files simultaneously, each with its own real-time progress bar, speed indicator, and individual cancel button.
 
@@ -86,7 +88,7 @@ graph LR
         BridgeServer["HTTP Bridge Server (/add, /auto_download_batch)"]
     end
 
-    subgraph DesktopApp ["OmniStream Pro Desktop v2.6.0"]
+    subgraph DesktopApp ["OmniStream Pro Desktop"]
         GUI["CustomTkinter Dark GUI"]
         QueueMgr["Queue Manager (Sequential & Batch)"]
         Resolver["Lazy Stream Resolver (Just-In-Time)"]
@@ -108,15 +110,16 @@ graph LR
 
 ### 1. Desktop Application
 
-#### Option A: Windows Setup Installer (Recommended)
-1. Download **`OmniStream_Pro_Setup.exe`** from [GitHub Releases](https://github.com/Xmon4u/OmniStream-Pro-v2/releases).
-2. Run the installer wizard. It will automatically deploy the software, create Desktop and Start Menu shortcuts, and configure the browser extension with 1 click.
+#### Windows ZIP
 
-#### Option B: Standalone Portable Executable
-1. Download **`OmniStream_Pro.exe`** from [GitHub Releases](https://github.com/Xmon4u/OmniStream-Pro-v2/releases).
-2. Double-click to launch directly without installation.
+1. Download the [latest Windows ZIP](https://github.com/Xmon4u/OmniStream-Pro-v2/releases/latest) and extract it.
+2. Open the extracted folder and launch `OmniStreamPro.exe`. Leave the other files in place.
 
-#### Option C: Run from Source
+#### Native C++ version
+
+The [2.6.0 release](https://github.com/Xmon4u/OmniStream-Pro-v2/releases/tag/v2.6.0) includes the C++ portable archive and the Windows installer.
+
+#### Run from source
 ```bash
 git clone https://github.com/Xmon4u/OmniStream-Pro-v2.git
 cd OmniStream-Pro-v2
